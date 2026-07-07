@@ -1,11 +1,12 @@
+import 'dotenv/config'; // <-- Mova para a primeira linha absoluta
 import express from 'express';
+import cors from 'cors'; 
 import routes from './routes.js';
-import 'dotenv/config';
 
 const app = express();
 
+app.use(cors());
 app.use(express.json());
-
 app.use(routes);
 
 const PORT = 3333;
